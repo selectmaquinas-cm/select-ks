@@ -1032,8 +1032,8 @@ const terrCities = MAP.cities.filter(c => c.kind === 'terr');
 put('kpis', kpi(terrCities.length, 'municípios') +
   kpi(fmt(terrCities.reduce((a, c) => a + c.pop, 0)), 'habitantes no território (Censo 2022)') +
   kpi(fmt(terrCities.reduce((a, c) => a + c.area, 0)) + ' km²', 'de área no território') +
-  `<button type="button" class="kpi kpi-go" id="open-painel"><b>Painel →</b><span>captação de clientes</span></button>` +
-  `<button type="button" class="kpi kpi-go" id="open-kits"><b>Venda de kits →</b><span>kits KS vendidos</span></button>`);
+  `<button type="button" class="kpi kpi-go" id="open-painel"><b>Máquinas →</b><span>captação de clientes</span></button>` +
+  `<button type="button" class="kpi kpi-go" id="open-kits"><b>Kits →</b><span>kits KS vendidos</span></button>`);
 document.getElementById('open-kits').addEventListener('click', () => { location.hash = 'kits'; });
 document.getElementById('open-painel').addEventListener('click', () => { pf.city = ''; pf.stage = ''; pf.q = ''; if (location.hash === '#painel') renderPainel(); else location.hash = 'painel'; });
 const svg = document.getElementById('pr-map');
