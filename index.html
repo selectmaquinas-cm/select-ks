@@ -817,10 +817,6 @@ table.inv tbody th { width: 34%; }
         Termos
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
       </a>
-      <a class="btn" href="#kits">
-        Venda de kits
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l7-4 7 4v7l-7 4-7-4z"/><path d="M3 7l7 4 7-4M10 11v7"/></svg>
-      </a>
       <a class="btn" href="https://kspulverizadores.com.br/shop/" target="_blank" rel="noopener">
         Produtos KS
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h9v9M16 4 5 15"/></svg>
@@ -836,15 +832,11 @@ table.inv tbody th { width: 34%; }
     </div>
     <h1>Venda de Kits KS</h1>
     <div class="actions">
-      <a class="btn" href="#painel">
-        Painel
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>
-      </a>
       <a class="btn" href="#plano">
         Metas
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17h14M6 14V9M10 14V5M14 14v-7"/></svg>
       </a>
-      <a class="btn" href="#estrategico">
+      <a class="btn current" href="#estrategico" aria-current="page">
         Estratégico
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 5.5 7 3.5l6 2 4.5-2v11L13 16.5l-6-2-4.5 2z"/><path d="M7 3.5v11M13 5.5v11"/></svg>
       </a>
@@ -855,10 +847,6 @@ table.inv tbody th { width: 34%; }
       <a class="btn" href="#termos">
         Termos
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
-      </a>
-      <a class="btn current" href="#kits" aria-current="page">
-        Venda de kits
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l7-4 7 4v7l-7 4-7-4z"/><path d="M3 7l7 4 7-4M10 11v7"/></svg>
       </a>
       <a class="btn" href="https://kspulverizadores.com.br/shop/" target="_blank" rel="noopener">
         Produtos KS
@@ -1044,7 +1032,9 @@ const terrCities = MAP.cities.filter(c => c.kind === 'terr');
 put('kpis', kpi(terrCities.length, 'municípios') +
   kpi(fmt(terrCities.reduce((a, c) => a + c.pop, 0)), 'habitantes no território (Censo 2022)') +
   kpi(fmt(terrCities.reduce((a, c) => a + c.area, 0)) + ' km²', 'de área no território') +
-  `<button type="button" class="kpi kpi-go" id="open-painel"><b>Painel →</b><span>captação de clientes</span></button>`);
+  `<button type="button" class="kpi kpi-go" id="open-painel"><b>Painel →</b><span>captação de clientes</span></button>` +
+  `<button type="button" class="kpi kpi-go" id="open-kits"><b>Venda de kits →</b><span>kits KS vendidos</span></button>`);
+document.getElementById('open-kits').addEventListener('click', () => { location.hash = 'kits'; });
 document.getElementById('open-painel').addEventListener('click', () => { pf.city = ''; pf.stage = ''; pf.q = ''; if (location.hash === '#painel') renderPainel(); else location.hash = 'painel'; });
 const svg = document.getElementById('pr-map');
 const NS = 'http://www.w3.org/2000/svg';
