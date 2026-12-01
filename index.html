@@ -402,6 +402,15 @@ button.btn { border: 0; cursor: pointer; }
 .kcol h4 span { color: var(--muted); }
 .kcard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .kcard.stale { border-color: #c99a12; }
+.crm-table tr.hot th, .crm-table tr.hot td { background: #fff4c2 !important; }
+.kcard.hot { background: #fff4c2; border-color: #e6c84f; }
+.kcard.hot .kopen { background: transparent; }
+.hot-tag { display: inline-block; font: 600 11px var(--font-display); color: #7a5a00; background: #ffe68a; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.mini-btn.on { background: #ffe68a; border-color: #d9b52f; color: #5c4400; }
+.kit-cpf { color: var(--muted); font-size: 12px; }
+.st-kit { display: inline-block; font: 600 12px var(--font-display); border-radius: 999px; padding: 2px 10px; }
+.st-kit.ok { background: color-mix(in srgb, #2f9d55 18%, var(--surface)); color: #1f6b3a; }
+.st-kit.pend { background: #fff0c2; color: #7a5a00; }
 .kopen { display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px; cursor: pointer; font: 13px var(--font-body); color: var(--fg); }
 .kopen b { font-size: 14px; }
 .kopen span { color: var(--muted); }
@@ -538,6 +547,11 @@ table.inv tbody th { width: 34%; }
   .crm-table tbody td:nth-child(6):empty { display: none; }
   .crm-table tbody td.note { grid-column: 1 / -1; }
   .crm-table tbody tr:hover th, .crm-table tbody tr:hover td { background: none !important; }
+  .crm-table tbody tr.hot { background: #fff4c2; border-radius: 10px; padding-left: 8px; padding-right: 8px; }
+  .kit-table tbody td:nth-child(3) { grid-column: 1 / -1; grid-row: auto; justify-self: start; font-size: 13px; }
+  .kit-table tbody td:nth-child(4) { display: block; grid-column: 1 / -1; font-weight: 600; }
+  .kit-table tbody td:nth-child(5) { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+  .kit-table tbody td:nth-child(6) { grid-column: 2; grid-row: 1; justify-self: end; }
   .list-head { padding-top: 6px; }
   .vbars { gap: 3px; height: 130px; }
   .vbar small { font-size: 9.5px; letter-spacing: 0; }
@@ -803,12 +817,65 @@ table.inv tbody th { width: 34%; }
         Termos
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
       </a>
+      <a class="btn" href="#kits">
+        Venda de kits
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l7-4 7 4v7l-7 4-7-4z"/><path d="M3 7l7 4 7-4M10 11v7"/></svg>
+      </a>
       <a class="btn" href="https://kspulverizadores.com.br/shop/" target="_blank" rel="noopener">
         Produtos KS
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h9v9M16 4 5 15"/></svg>
       </a>
     </div>
   </header>
+
+<header class="plan-mast" data-view="kits">
+    <div class="brands">
+      <img class="plan-select" alt="Select Máquinas Agrícolas">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="ks plan-ks" alt="KS Pulverizadores">
+    </div>
+    <h1>Venda de Kits KS</h1>
+    <div class="actions">
+      <a class="btn" href="#painel">
+        Painel
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>
+      </a>
+      <a class="btn" href="#plano">
+        Metas
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17h14M6 14V9M10 14V5M14 14v-7"/></svg>
+      </a>
+      <a class="btn" href="#estrategico">
+        Estratégico
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 5.5 7 3.5l6 2 4.5-2v11L13 16.5l-6-2-4.5 2z"/><path d="M7 3.5v11M13 5.5v11"/></svg>
+      </a>
+      <a class="btn" href="#planejamento">
+        Planejamento
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg>
+      </a>
+      <a class="btn" href="#termos">
+        Termos
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>
+      </a>
+      <a class="btn current" href="#kits" aria-current="page">
+        Venda de kits
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l7-4 7 4v7l-7 4-7-4z"/><path d="M3 7l7 4 7-4M10 11v7"/></svg>
+      </a>
+      <a class="btn" href="https://kspulverizadores.com.br/shop/" target="_blank" rel="noopener">
+        Produtos KS
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h9v9M16 4 5 15"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <section id="kits" data-view="kits">
+    <div class="crm">
+      <div class="macro" id="kit-macro"></div>
+      <div class="block inv-card">
+        <div class="list-head"><div class="lh-left"><h3>Kits vendidos</h3><button type="button" class="mini-btn" id="new-kit">+ Nova venda de kit</button></div></div>
+        <div class="inv-scroll"><table class="inv crm-table kit-table"><thead><tr><th scope="col">Cliente</th><th scope="col">Data</th><th scope="col">Kit</th><th scope="col">Valor</th><th scope="col">Pagamento</th><th scope="col">Montagem</th></tr></thead><tbody id="kit-rows"></tbody></table></div>
+      </div>
+    </div>
+  </section>
 
   <section id="painel" data-view="painel">
     <div class="crm-off" id="crm-off" hidden></div>
@@ -1118,6 +1185,7 @@ function computeRealizado() {
     const seen = {};
     c.historico.slice().sort((a, b) => (a.data || '').localeCompare(b.data || '')).forEach(h => {
       const k = key[h.etapa]; if (!k || seen[k] || !h.data) return;
+      if (k === 'vendas' && c.etapa !== 'venda') return;
       seen[k] = true;
       if (Number(h.data.slice(0, 4)) === year) r[k][Number(h.data.slice(5, 7)) - 1]++;
     });
@@ -1168,6 +1236,55 @@ function hbars(rows, max, emptyTxt) {
   if (!rows.some(r => r.v)) return `<p class="empty-chart">${emptyTxt || 'Nenhum cliente neste filtro ainda.'}</p>`;
   return rows.map(r => `<div class="hbar" style="--c:${r.c}"><span>${esc(r.n)}</span><div class="track"><div class="fill" style="width:${max ? (r.v / max * 100) : 0}%"></div></div><b>${r.v}</b></div>`).join('');
 }
+
+/* ---- Venda de kits ---- */
+const maskDoc = s => { const d = String(s || '').replace(/\D/g, ''); if (d.length === 11) return `${d.slice(0, 3)}.***.***-${d.slice(9)}`; if (d.length === 14) return `${d.slice(0, 2)}.***.***/****-${d.slice(12)}`; return s || ''; };
+function renderKits() {
+  const tot = kits.reduce((a, k) => a + (Number(k.valor) || 0), 0);
+  const pend = kits.filter(k => !k.montado).length;
+  document.getElementById('kit-macro').innerHTML = `<div class="mc"><span>Kits vendidos</span><b>${crmReady ? kits.length : '—'}</b></div><div class="mc"><span>Valor em kits</span><b>${tot ? money(tot) : '—'}</b></div><div class="mc"><span>Montagens pendentes</span><b>${crmReady ? pend : '—'}</b></div>`;
+  const rows = kits.slice().sort((a, b) => (b.dataVenda || '').localeCompare(a.dataVenda || ''));
+  document.getElementById('kit-rows').innerHTML = !crmReady ? '<tr><td colspan="6" class="note">Carregando…</td></tr>' : rows.length ? rows.map(k => `<tr data-kit="${escA(k.id)}" tabindex="0"><th scope="row">${esc(k.nome || '')}${k.cpf ? `<small class="kit-cpf">${esc(maskDoc(k.cpf))}</small>` : ''}${k.cidade ? `<small>${esc(k.cidade)}</small>` : ''}</th><td>${br(k.dataVenda)}</td><td>${esc(k.produto || '')}<small>${esc([k.marca, k.modelo].filter(Boolean).join(' · '))}</small></td><td>${money(Number(k.valor) || 0)}</td><td>${esc(k.pagamento || '—')}</td><td><span class="st-kit ${k.montado ? 'ok' : 'pend'}">${k.montado ? 'Realizada' : 'Pendente'}</span></td></tr>`).join('')
+    : '<tr><td colspan="6" class="note">Nenhum kit vendido ainda. Use “Nova venda de kit”.</td></tr>';
+}
+const saveKit = obj => saveFull({ ...obj, tipo: 'kit', etapa: 'kit', cidadeId: '', historico: obj.historico || [], notas: [] });
+function openKit(k) {
+  const v = k || {};
+  openSheet(`
+    <div class="sheet-top"><h2 id="sheet-title">${k ? 'Venda de kit' : 'Nova venda de kit'}</h2><button type="button" class="x" data-act="close" aria-label="Fechar">×</button></div>
+    <form id="kit-form" class="form-grid" novalidate>
+      <label class="fld full"><span>Cliente *</span><input id="k-nome" required value="${escA(v.nome)}"></label>
+      <label class="fld"><span>CPF / CNPJ (só os últimos dígitos ficam salvos)</span><input id="k-cpf" value="${escA(maskDoc(v.cpf))}" placeholder="000.000.000-00"></label>
+      <label class="fld"><span>Cidade</span><input id="k-cidade" value="${escA(v.cidade)}"></label>
+      <label class="fld full"><span>Kit vendido *</span><input id="k-prod" required value="${escA(v.produto)}" placeholder="Ex.: Kit KS estabilizador de barras"></label>
+      <label class="fld"><span>Marca do pulverizador</span><input id="k-marca" value="${escA(v.marca)}"></label>
+      <label class="fld"><span>Modelo</span><input id="k-modelo" value="${escA(v.modelo)}"></label>
+      <label class="fld"><span>Valor (R$) *</span><input id="k-valor" inputmode="decimal" value="${v.valor ? escA(Number(v.valor).toLocaleString('pt-BR')) : ''}"></label>
+      <label class="fld"><span>Data da venda</span><input id="k-data" type="date" value="${escA(v.dataVenda || today())}"></label>
+      <label class="fld full"><span>Forma de pagamento</span><input id="k-pag" value="${escA(v.pagamento)}" placeholder="Ex.: 30% na entrega e 70% boleto"></label>
+      <label class="fld full"><span>Detalhes</span><textarea id="k-obs">${esc(v.obs || '')}</textarea></label>
+      <label class="chk full"><input id="k-mont" type="checkbox" ${v.montado ? 'checked' : ''}> Montagem e entrega técnica realizadas</label>
+      <p class="err full" id="sheet-err" hidden></p>
+      <div class="sheet-actions full">${k ? '<button type="button" class="btn ghost-sm" data-act="del-kit">Excluir</button>' : '<button type="button" class="btn ghost-sm" data-act="close">Cancelar</button>'}<button type="submit" class="btn small">Salvar</button></div>
+    </form>`);
+  sheet.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'close') closeSheet();
+    if (b.dataset.act === 'del-kit') { b.outerHTML = '<button type="button" class="btn danger small" data-act="del-kit-ok">Sim, excluir</button>'; return; }
+    if (b.dataset.act === 'del-kit-ok') { if (await safeWrite(() => clientesCol.doc(k.id).delete())) { closeSheet(); renderKits(); } }
+  };
+  document.getElementById('kit-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const g = id => document.getElementById(id).value.trim();
+    const nome = g('k-nome'), produto = g('k-prod'), valor = parseMoney(g('k-valor'));
+    if (!nome || !produto || !valor) { showErr('Preencha cliente, kit e valor.'); return; }
+    const obj = { ...v, id: v.id || 'kit-' + Date.now().toString(36), nome, cpf: maskDoc(g('k-cpf')), cidade: g('k-cidade'), produto, marca: g('k-marca'), modelo: g('k-modelo'), valor, dataVenda: document.getElementById('k-data').value, pagamento: g('k-pag'), obs: g('k-obs'), montado: document.getElementById('k-mont').checked, responsavel: v.responsavel || me || '', criadoEm: v.criadoEm || today(), atualizadoEm: today() };
+    if (await safeWrite(() => saveKit(obj))) { closeSheet(); renderKits(); }
+  });
+}
+document.getElementById('new-kit').addEventListener('click', () => openKit());
+document.getElementById('kit-rows').addEventListener('click', e => { const tr = e.target.closest('[data-kit]'); if (tr) openKit(kits.find(k => k.id === tr.dataset.kit)); });
+document.getElementById('kit-rows').addEventListener('keydown', e => { const tr = e.target.closest('[data-kit]'); if (tr && e.key === 'Enter') openKit(kits.find(k => k.id === tr.dataset.kit)); });
 
 /* ---- Visitas por mês ---- */
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
@@ -1250,14 +1367,14 @@ function renderPainel() {
   listBox.hidden = pf.view !== 'lista'; kanBox.hidden = pf.view !== 'colunas';
   if (!crmReady) { document.getElementById('crm-rows').innerHTML = '<tr><td colspan="6" class="note">Carregando clientes…</td></tr>'; return; }
   const alertCell = c => { const s = staleInfo(c), d = dueInfo(c); return s ? `<span class="alert">${esc(s.txt)}</span>` : d && d.late ? `<span class="alert">Ação atrasada</span>` : ''; };
-  document.getElementById('crm-rows').innerHTML = list.length ? list.map(c => `<tr data-id="${escA(c.id)}" tabindex="0" class="${staleInfo(c) ? 'stale' : ''}"><th scope="row">${esc(c.nome)}${c.responsavel ? `<small>${esc(c.responsavel)}</small>` : ''}</th><td>${esc(placeOf(c))}</td><td>${stPill(c.etapa)}</td><td>${money(c.valor)}</td><td>${c.etapa === 'espera' ? `Em espera<small>desde ${br(esperaDesde(c))}</small>` : c.proxAcao || c.proxData ? `${esc(c.proxAcao || '')}${c.proxData ? `<small>${br(c.proxData)}</small>` : ''}` : '—'}</td><td>${alertCell(c)}</td></tr>`).join('')
+  document.getElementById('crm-rows').innerHTML = list.length ? list.map(c => `<tr data-id="${escA(c.id)}" tabindex="0" class="${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><th scope="row">${esc(c.nome)}${c.responsavel ? `<small>${esc(c.responsavel)}</small>` : ''}</th><td>${esc(placeOf(c))}</td><td>${stPill(c.etapa)}</td><td>${money(c.valor)}</td><td>${c.etapa === 'espera' ? `Em espera<small>desde ${br(esperaDesde(c))}</small>` : c.proxAcao || c.proxData ? `${esc(c.proxAcao || '')}${c.proxData ? `<small>${br(c.proxData)}</small>` : ''}` : '—'}</td><td>${alertCell(c)}</td></tr>`).join('')
     : `<tr><td colspan="6" class="note">Nenhum cliente neste filtro. Use “Novo cliente” para cadastrar.</td></tr>`;
   const cols = pf.stage && pf.stage !== 'parados' ? STAGES.filter(s => s.k === pf.stage) : STAGES;
   kanBox.innerHTML = cols.map(s => {
     const cs = list.filter(c => c.etapa === s.k);
     const next = s.k === 'espera' ? 'negociacao' : FLOW[FLOW.indexOf(s.k) + 1];
     return `<div class="kcol" style="--c:${s.c}"><h4>${s.n}<span>${cs.length}</span></h4>${cs.map(c => `
-      <div class="kcard ${staleInfo(c) ? 'stale' : ''}"><button type="button" class="kopen" data-open="${escA(c.id)}"><b>${esc(c.nome)}</b><span>${esc(placeOf(c))}</span>${c.etapa === 'espera' ? `<span>Contato em ${br(esperaDesde(c))}</span>` : ''}${c.valor ? `<span>${money(c.valor)}</span>` : ''}${c.proxData ? `<span class="${(dueInfo(c) || {}).late ? 'late' : ''}">${esc(c.proxAcao || 'Próxima ação')} · ${br(c.proxData)}</span>` : ''}${staleInfo(c) ? `<span class="alert">${esc(staleInfo(c).txt)}</span>` : ''}</button>
+      <div class="kcard ${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><button type="button" class="kopen" data-open="${escA(c.id)}"><b>${esc(c.nome)}</b><span>${esc(placeOf(c))}</span>${c.etapa === 'espera' ? `<span>Contato em ${br(esperaDesde(c))}</span>` : ''}${c.valor ? `<span>${money(c.valor)}</span>` : ''}${c.proxData ? `<span class="${(dueInfo(c) || {}).late ? 'late' : ''}">${esc(c.proxAcao || 'Próxima ação')} · ${br(c.proxData)}</span>` : ''}${staleInfo(c) ? `<span class="alert">${esc(staleInfo(c).txt)}</span>` : ''}</button>
       ${next ? `<button type="button" class="kadv" data-adv="${escA(c.id)}" data-to="${next}">${s.k === 'espera' ? 'Retomar em' : 'Avançar para'} ${stageOf(next).n} →</button>` : ''}</div>`).join('') || '<p class="kempty">Nenhum cliente</p>'}</div>`;
   }).join('');
 }
@@ -1325,7 +1442,7 @@ function openClient(id) {
       ${c.etapa === 'desistencia' && c.motivoDesistencia ? `<dt>Motivo da desistência</dt><dd>${esc(c.motivoDesistencia)}</dd>` : ''}
       <dt>Cadastrado em</dt><dd>${br(c.criadoEm)}</dd>
     </dl>
-    <div class="visit-reg"><button type="button" class="mini-btn" data-act="reg-visit">+ Registrar visita realizada</button><input id="rv-data" type="date" aria-label="Data da visita" value="${today()}"></div>
+    <div class="visit-reg"><button type="button" class="mini-btn ${c.destaque ? 'on' : ''}" data-act="toggle-hot" aria-pressed="${!!c.destaque}">${c.destaque ? '★ Cliente com maior potencial' : '☆ Marcar como maior potencial'}</button><button type="button" class="mini-btn" data-act="reg-visit">+ Registrar visita realizada</button><input id="rv-data" type="date" aria-label="Data da visita" value="${today()}"></div>
     <div class="cp-sub">Mover para outra etapa</div>
     <div class="movers">${STAGES.filter(s => s.k !== c.etapa).map(s => `<button type="button" class="mover" style="--c:${s.c}" data-move="${s.k}">${s.n}</button>`).join('')}</div>
     <div class="desist" id="desist" hidden>
@@ -1344,6 +1461,10 @@ function openClient(id) {
     const b = e.target.closest('button'); if (!b) return;
     const act = b.dataset.act;
     if (act === 'close') return closeSheet();
+    if (act === 'toggle-hot') {
+      if (await safeWrite(() => clientesCol.doc(c.id).update({ destaque: !c.destaque, atualizadoEm: today() }))) openClient(c.id);
+      return;
+    }
     if (act === 'reg-visit') {
       const d = document.getElementById('rv-data').value || today();
       const hist = [...c.historico, { etapa: c.etapa, acao: 'Visita realizada', visita: true, ...stamp(), data: d }];
@@ -1464,15 +1585,18 @@ async function api(payload) {
   if (!j.ok) { const e = new Error(j.erro || 'erro'); e.code = j.erro; throw e; }
   return j;
 }
+var kits = [];
 const applyList = list => {
-  clientes = list.map(norm);
+  kits = list.filter(c => c.tipo === 'kit');
+  clientes = list.filter(c => c.tipo !== 'kit').map(norm);
   crmReady = true;
   renderCityCrm();
   const { r, year } = computeRealizado();
   renderMetas(r, year);
   if (location.hash === '#painel') renderPainel();
+  if (location.hash === '#kits') renderKits();
 };
-const saveFull = async obj => applyList((await api({ acao: 'salvar', cliente: { ...obj, cidadeNome: placeOf(obj) } })).clientes);
+const saveFull = async obj => applyList((await api({ acao: 'salvar', cliente: { ...obj, cidadeNome: obj.tipo === 'kit' ? (obj.cidade || '') : placeOf(obj) } })).clientes);
 const clientesCol = {
   doc(id) {
     id = id || 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -1520,7 +1644,7 @@ async function entrar() {
     showOff(e.code === 'senha' ? '<h3>Painel indisponível</h3><p>A senha da planilha foi alterada. A página precisa ser atualizada com a senha nova.</p>' : '<h3>Não foi possível carregar os clientes</h3><p>Verifique a internet e recarregue a página.</p>');
   }
 }
-window.addEventListener('hashchange', () => { if (location.hash === '#painel' && senha) entrar(); });
+window.addEventListener('hashchange', () => { if ((location.hash === '#painel' || location.hash === '#kits') && senha) entrar(); });
 setInterval(() => { if (senha && crmReady && !document.hidden && overlay.hidden) entrar(); }, 120000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && senha && crmReady && overlay.hidden) entrar(); });
 
@@ -1545,9 +1669,10 @@ document.querySelectorAll('.plan-ks').forEach(i => { i.src = headLogos[1].src; }
 
 const route = () => {
   const r = location.hash.slice(1);
-  const view = ['planejamento','termos','estrategico','painel'].includes(r) ? r : 'main';
+  const view = ['planejamento','termos','estrategico','painel','kits'].includes(r) ? r : 'main';
   document.querySelectorAll('[data-view]').forEach(el => { el.hidden = el.dataset.view !== view; });
   if (view === 'painel') renderPainel();
+  if (view === 'kits') renderKits();
   window.scrollTo(0, 0);
 };
 window.addEventListener('hashchange', route);
