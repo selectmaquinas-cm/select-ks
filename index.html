@@ -406,6 +406,8 @@ button.btn { border: 0; cursor: pointer; }
 .kcard.hot { background: #fff4c2; border-color: #e6c84f; }
 .kcard.hot .kopen { background: transparent; }
 .hot-tag { display: inline-block; font: 600 11px var(--font-display); color: #7a5a00; background: #ffe68a; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.ev-tag { display: inline-block; font: 700 10.5px var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #6a4bb5; border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+.mini-btn.ev.on { background: #ece5fa; border-color: #6a4bb5; color: #4a2f8f; }
 .mini-btn.on { background: #ffe68a; border-color: #d9b52f; color: #5c4400; }
 .kit-cpf { color: var(--muted); font-size: 12px; }
 .st-kit { display: inline-block; font: 600 12px var(--font-display); border-radius: 999px; padding: 2px 10px; }
@@ -1150,6 +1152,7 @@ const staleInfo = c => {
   if (d <= STALE_DAYS[c.etapa]) return null;
   return { d, txt: c.etapa === 'negociacao' ? `Parado em negociação há ${d} dias · entrar em contato` : `Sem movimentação há ${d} dias` };
 };
+const evTag = c => c.evento ? '<span class="ev-tag">Evento</span>' : '';
 const esperaDesde = c => { const h = [...c.historico].reverse().find(x => x.etapa === 'espera' && !x.acao); return h ? h.data : ''; };
 const dueInfo = c => {
   if (!c.proxData || !ACTIVE.includes(c.etapa)) return null;
@@ -1357,14 +1360,14 @@ function renderPainel() {
   listBox.hidden = pf.view !== 'lista'; kanBox.hidden = pf.view !== 'colunas';
   if (!crmReady) { document.getElementById('crm-rows').innerHTML = '<tr><td colspan="6" class="note">Carregando clientes…</td></tr>'; return; }
   const alertCell = c => { const s = staleInfo(c), d = dueInfo(c); return s ? `<span class="alert">${esc(s.txt)}</span>` : d && d.late ? `<span class="alert">Ação atrasada</span>` : ''; };
-  document.getElementById('crm-rows').innerHTML = list.length ? list.map(c => `<tr data-id="${escA(c.id)}" tabindex="0" class="${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><th scope="row">${esc(c.nome)}${c.responsavel ? `<small>${esc(c.responsavel)}</small>` : ''}</th><td>${esc(placeOf(c))}</td><td>${stPill(c.etapa)}</td><td>${money(c.valor)}</td><td>${c.etapa === 'espera' ? `Em espera<small>desde ${br(esperaDesde(c))}</small>` : c.proxAcao || c.proxData ? `${esc(c.proxAcao || '')}${c.proxData ? `<small>${br(c.proxData)}</small>` : ''}` : '—'}</td><td>${alertCell(c)}</td></tr>`).join('')
+  document.getElementById('crm-rows').innerHTML = list.length ? list.map(c => `<tr data-id="${escA(c.id)}" tabindex="0" class="${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><th scope="row">${esc(c.nome)}${evTag(c)}${c.responsavel ? `<small>${esc(c.responsavel)}</small>` : ''}</th><td>${esc(placeOf(c))}</td><td>${stPill(c.etapa)}</td><td>${money(c.valor)}</td><td>${c.etapa === 'espera' ? `Em espera<small>desde ${br(esperaDesde(c))}</small>` : c.proxAcao || c.proxData ? `${esc(c.proxAcao || '')}${c.proxData ? `<small>${br(c.proxData)}</small>` : ''}` : '—'}</td><td>${alertCell(c)}</td></tr>`).join('')
     : `<tr><td colspan="6" class="note">Nenhum cliente neste filtro. Use “Novo cliente” para cadastrar.</td></tr>`;
   const cols = pf.stage && pf.stage !== 'parados' ? STAGES.filter(s => s.k === pf.stage) : STAGES;
   kanBox.innerHTML = cols.map(s => {
     const cs = list.filter(c => c.etapa === s.k);
     const next = s.k === 'espera' ? 'negociacao' : FLOW[FLOW.indexOf(s.k) + 1];
     return `<div class="kcol" style="--c:${s.c}"><h4>${s.n}<span>${cs.length}</span></h4>${cs.map(c => `
-      <div class="kcard ${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><button type="button" class="kopen" data-open="${escA(c.id)}"><b>${esc(c.nome)}</b><span>${esc(placeOf(c))}</span>${c.etapa === 'espera' ? `<span>Contato em ${br(esperaDesde(c))}</span>` : ''}${c.valor ? `<span>${money(c.valor)}</span>` : ''}${c.proxData ? `<span class="${(dueInfo(c) || {}).late ? 'late' : ''}">${esc(c.proxAcao || 'Próxima ação')} · ${br(c.proxData)}</span>` : ''}${staleInfo(c) ? `<span class="alert">${esc(staleInfo(c).txt)}</span>` : ''}</button>
+      <div class="kcard ${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><button type="button" class="kopen" data-open="${escA(c.id)}"><b>${esc(c.nome)}${evTag(c)}</b><span>${esc(placeOf(c))}</span>${c.etapa === 'espera' ? `<span>Contato em ${br(esperaDesde(c))}</span>` : ''}${c.valor ? `<span>${money(c.valor)}</span>` : ''}${c.proxData ? `<span class="${(dueInfo(c) || {}).late ? 'late' : ''}">${esc(c.proxAcao || 'Próxima ação')} · ${br(c.proxData)}</span>` : ''}${staleInfo(c) ? `<span class="alert">${esc(staleInfo(c).txt)}</span>` : ''}</button>
       ${next ? `<button type="button" class="kadv" data-adv="${escA(c.id)}" data-to="${next}">${s.k === 'espera' ? 'Retomar em' : 'Avançar para'} ${stageOf(next).n} →</button>` : ''}</div>`).join('') || '<p class="kempty">Nenhum cliente</p>'}</div>`;
   }).join('');
 }
@@ -1414,7 +1417,7 @@ function openClient(id) {
   const tel = c.telefone ? `<a href="tel:${escA(digits(c.telefone))}">${esc(c.telefone)}</a> <a class="wa" href="${escA(waLink(c.telefone))}" target="_blank" rel="noopener">WhatsApp</a>` : '—';
   const st = staleInfo(c), du = dueInfo(c);
   openSheet(`
-    <div class="sheet-top"><div><h2 id="sheet-title">${esc(c.nome)}</h2>${stPill(c.etapa)}</div><button type="button" class="x" data-act="close" aria-label="Fechar">×</button></div>
+    <div class="sheet-top"><div><h2 id="sheet-title">${esc(c.nome)}${evTag(c)}</h2>${stPill(c.etapa)}</div><button type="button" class="x" data-act="close" aria-label="Fechar">×</button></div>
     ${st ? `<p class="alert-box">${esc(st.txt)}.</p>` : ''}
     <div class="next-box ${du && du.late ? 'late' : ''}">
       <div class="nb-head"><b>Próxima ação</b>${du ? `<span>${esc(du.txt)}</span>` : ''}</div>
@@ -1432,7 +1435,7 @@ function openClient(id) {
       ${c.etapa === 'desistencia' && c.motivoDesistencia ? `<dt>Motivo da desistência</dt><dd>${esc(c.motivoDesistencia)}</dd>` : ''}
       <dt>Cadastrado em</dt><dd>${br(c.criadoEm)}</dd>
     </dl>
-    <div class="visit-reg"><button type="button" class="mini-btn ${c.destaque ? 'on' : ''}" data-act="toggle-hot" aria-pressed="${!!c.destaque}">${c.destaque ? '★ Cliente com maior potencial' : '☆ Marcar como maior potencial'}</button><button type="button" class="mini-btn" data-act="reg-visit">+ Registrar visita realizada</button><input id="rv-data" type="date" aria-label="Data da visita" value="${today()}"></div>
+    <div class="visit-reg"><button type="button" class="mini-btn ${c.destaque ? 'on' : ''}" data-act="toggle-hot" aria-pressed="${!!c.destaque}">${c.destaque ? '★ Cliente com maior potencial' : '☆ Marcar como maior potencial'}</button><button type="button" class="mini-btn ev ${c.evento ? 'on' : ''}" data-act="toggle-ev" aria-pressed="${!!c.evento}">${c.evento ? '✓ Quer participar do evento' : '+ Marcar para o evento'}</button><button type="button" class="mini-btn" data-act="reg-visit">+ Registrar visita realizada</button><input id="rv-data" type="date" aria-label="Data da visita" value="${today()}"></div>
     <div class="cp-sub">Mover para outra etapa</div>
     <div class="movers">${STAGES.filter(s => s.k !== c.etapa).map(s => `<button type="button" class="mover" style="--c:${s.c}" data-move="${s.k}">${s.n}</button>`).join('')}</div>
     <div class="desist" id="desist" hidden>
@@ -1451,6 +1454,10 @@ function openClient(id) {
     const b = e.target.closest('button'); if (!b) return;
     const act = b.dataset.act;
     if (act === 'close') return closeSheet();
+    if (act === 'toggle-ev') {
+      if (await safeWrite(() => clientesCol.doc(c.id).update({ evento: !c.evento, atualizadoEm: today() }))) openClient(c.id);
+      return;
+    }
     if (act === 'toggle-hot') {
       if (await safeWrite(() => clientesCol.doc(c.id).update({ destaque: !c.destaque, atualizadoEm: today() }))) openClient(c.id);
       return;
