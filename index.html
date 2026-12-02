@@ -406,7 +406,8 @@ button.btn { border: 0; cursor: pointer; }
 .kcard.hot { background: #fff4c2; border-color: #e6c84f; }
 .kcard.hot .kopen { background: transparent; }
 .hot-tag { display: inline-block; font: 600 11px var(--font-display); color: #7a5a00; background: #ffe68a; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
-.ev-tag { display: inline-block; font: 700 10.5px var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #6a4bb5; border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+.crm-table td:has(.ev-tag) { white-space: nowrap; }
+.ev-tag { display: inline-block; font: 600 12px var(--font-body); color: #111; background: #ffd84d; border-radius: 6px; padding: 1px 8px; margin-left: 8px; vertical-align: 1px; white-space: nowrap; }
 .mini-btn.ev.on { background: #ece5fa; border-color: #6a4bb5; color: #4a2f8f; }
 .mini-btn.on { background: #ffe68a; border-color: #d9b52f; color: #5c4400; }
 .kit-cpf { color: var(--muted); font-size: 12px; }
@@ -1283,24 +1284,25 @@ document.getElementById('kit-rows').addEventListener('keydown', e => { const tr 
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 const MESES_L = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 let visitMonth = null;
-const visitsOf = list => list.flatMap(c => c.historico.filter(h => h.visita && h.data).map(h => ({ c, h })));
+const isContato = h => h.visita || h.contato || /^Cliente cadastrado/.test(h.acao || '');
+const visitsOf = list => list.flatMap(c => { const seen = new Set(); return c.historico.filter(h => h.data && isContato(h) && !seen.has(h.data) && seen.add(h.data)).map(h => ({ c, h })); });
 function renderVisits(list) {
   const now = new Date(), y = now.getFullYear(), curM = now.getMonth();
   const all = visitsOf(list).filter(v => v.h.data.slice(0, 4) === String(y));
   const per = MESES.map((_, i) => all.filter(v => +v.h.data.slice(5, 7) === i + 1));
   const max = Math.max(1, ...per.map(p => p.length));
   document.getElementById('visits-sub').textContent = `${y} · ${all.length} no ano · ${per[curM].length} em ${MESES_L[curM]}`;
-  document.getElementById('visits-bars').innerHTML = per.map((p, i) => `<button type="button" class="vbar ${i === curM ? 'cur' : ''} ${i === visitMonth ? 'on' : ''}" data-vm="${i}" aria-pressed="${i === visitMonth}" aria-label="${MESES_L[i]}: ${p.length} visitas"><b>${p.length || ''}</b><i style="height:${p.length / max * 100}%"></i><small>${MESES[i]}</small></button>`).join('');
+  document.getElementById('visits-bars').innerHTML = per.map((p, i) => `<button type="button" class="vbar ${i === curM ? 'cur' : ''} ${i === visitMonth ? 'on' : ''}" data-vm="${i}" aria-pressed="${i === visitMonth}" aria-label="${MESES_L[i]}: ${p.length} contatos"><b>${p.length || ''}</b><i style="height:${p.length / max * 100}%"></i><small>${MESES[i]}</small></button>`).join('');
   const box = document.getElementById('visits-list');
-  if (visitMonth === null) { box.innerHTML = '<p class="vhint">Clique em um mês para ver os clientes visitados.</p>'; return; }
+  if (visitMonth === null) { box.innerHTML = '<p class="vhint">Clique em um mês para ver os clientes contatados.</p>'; return; }
   const sel = per[visitMonth].slice().sort((a, b) => (b.h.data + (b.h.hora || '')).localeCompare(a.h.data + (a.h.hora || '')));
-  document.getElementById('visits-list').innerHTML = `<p class="vlist-h">Visitas em ${MESES_L[visitMonth]}: ${sel.length}</p>` + (sel.length
+  document.getElementById('visits-list').innerHTML = `<p class="vlist-h">Contatos em ${MESES_L[visitMonth]}: ${sel.length}</p>` + (sel.length
     ? sel.reduce((acc, v) => { const g = acc.find(x => x.d === v.h.data); g ? g.v.push(v) : acc.push({ d: v.h.data, v: [v] }); return acc; }, []).map(g => {
         const cities = [...new Set(g.v.map(v => cityName(v.c.cidadeId)))].join(', ');
         const wd = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(g.d + 'T12:00').getDay()];
-        return `<div class="vday"><div class="vd-h"><time>${br(g.d).slice(0, 5)} <small>${wd}</small></time><b>${g.v.length} ${g.v.length > 1 ? 'visitas' : 'visita'}</b><span>${esc(cities)}</span></div><div class="vd-names">${g.v.map(v => `<button type="button" data-open="${escA(v.c.id)}">${esc(v.c.nome)}</button>`).join('')}</div></div>`;
+        return `<div class="vday"><div class="vd-h"><time>${br(g.d).slice(0, 5)} <small>${wd}</small></time><b>${g.v.length} ${g.v.length > 1 ? 'contatos' : 'contato'}</b><span>${esc(cities)}</span></div><div class="vd-names">${g.v.map(v => `<button type="button" data-open="${escA(v.c.id)}">${esc(v.c.nome)}</button>`).join('')}</div></div>`;
       }).join('')
-    : '<p class="empty-chart">Nenhuma visita registrada neste mês.</p>');
+    : '<p class="empty-chart">Nenhum contato registrado neste mês.</p>');
 }
 document.getElementById('visits-bars').addEventListener('click', e => { const b = e.target.closest('[data-vm]'); if (!b) return; visitMonth = visitMonth === +b.dataset.vm ? null : +b.dataset.vm; renderVisits(filtered()); });
 document.getElementById('visits-list').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openClient(b.dataset.open); });
@@ -1360,14 +1362,14 @@ function renderPainel() {
   listBox.hidden = pf.view !== 'lista'; kanBox.hidden = pf.view !== 'colunas';
   if (!crmReady) { document.getElementById('crm-rows').innerHTML = '<tr><td colspan="6" class="note">Carregando clientes…</td></tr>'; return; }
   const alertCell = c => { const s = staleInfo(c), d = dueInfo(c); return s ? `<span class="alert">${esc(s.txt)}</span>` : d && d.late ? `<span class="alert">Ação atrasada</span>` : ''; };
-  document.getElementById('crm-rows').innerHTML = list.length ? list.map(c => `<tr data-id="${escA(c.id)}" tabindex="0" class="${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><th scope="row">${esc(c.nome)}${evTag(c)}${c.responsavel ? `<small>${esc(c.responsavel)}</small>` : ''}</th><td>${esc(placeOf(c))}</td><td>${stPill(c.etapa)}</td><td>${money(c.valor)}</td><td>${c.etapa === 'espera' ? `Em espera<small>desde ${br(esperaDesde(c))}</small>` : c.proxAcao || c.proxData ? `${esc(c.proxAcao || '')}${c.proxData ? `<small>${br(c.proxData)}</small>` : ''}` : '—'}</td><td>${alertCell(c)}</td></tr>`).join('')
+  document.getElementById('crm-rows').innerHTML = list.length ? list.map(c => `<tr data-id="${escA(c.id)}" tabindex="0" class="${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><th scope="row">${esc(c.nome)}${c.responsavel ? `<small>${esc(c.responsavel)}</small>` : ''}</th><td>${esc(placeOf(c))}${evTag(c)}</td><td>${stPill(c.etapa)}</td><td>${money(c.valor)}</td><td>${c.etapa === 'espera' ? `Em espera<small>desde ${br(esperaDesde(c))}</small>` : c.proxAcao || c.proxData ? `${esc(c.proxAcao || '')}${c.proxData ? `<small>${br(c.proxData)}</small>` : ''}` : '—'}</td><td>${alertCell(c)}</td></tr>`).join('')
     : `<tr><td colspan="6" class="note">Nenhum cliente neste filtro. Use “Novo cliente” para cadastrar.</td></tr>`;
   const cols = pf.stage && pf.stage !== 'parados' ? STAGES.filter(s => s.k === pf.stage) : STAGES;
   kanBox.innerHTML = cols.map(s => {
     const cs = list.filter(c => c.etapa === s.k);
     const next = s.k === 'espera' ? 'negociacao' : FLOW[FLOW.indexOf(s.k) + 1];
     return `<div class="kcol" style="--c:${s.c}"><h4>${s.n}<span>${cs.length}</span></h4>${cs.map(c => `
-      <div class="kcard ${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><button type="button" class="kopen" data-open="${escA(c.id)}"><b>${esc(c.nome)}${evTag(c)}</b><span>${esc(placeOf(c))}</span>${c.etapa === 'espera' ? `<span>Contato em ${br(esperaDesde(c))}</span>` : ''}${c.valor ? `<span>${money(c.valor)}</span>` : ''}${c.proxData ? `<span class="${(dueInfo(c) || {}).late ? 'late' : ''}">${esc(c.proxAcao || 'Próxima ação')} · ${br(c.proxData)}</span>` : ''}${staleInfo(c) ? `<span class="alert">${esc(staleInfo(c).txt)}</span>` : ''}</button>
+      <div class="kcard ${staleInfo(c) ? 'stale' : ''} ${c.destaque ? 'hot' : ''}"><button type="button" class="kopen" data-open="${escA(c.id)}"><b>${esc(c.nome)}</b><span>${esc(placeOf(c))}${evTag(c)}</span>${c.etapa === 'espera' ? `<span>Contato em ${br(esperaDesde(c))}</span>` : ''}${c.valor ? `<span>${money(c.valor)}</span>` : ''}${c.proxData ? `<span class="${(dueInfo(c) || {}).late ? 'late' : ''}">${esc(c.proxAcao || 'Próxima ação')} · ${br(c.proxData)}</span>` : ''}${staleInfo(c) ? `<span class="alert">${esc(staleInfo(c).txt)}</span>` : ''}</button>
       ${next ? `<button type="button" class="kadv" data-adv="${escA(c.id)}" data-to="${next}">${s.k === 'espera' ? 'Retomar em' : 'Avançar para'} ${stageOf(next).n} →</button>` : ''}</div>`).join('') || '<p class="kempty">Nenhum cliente</p>'}</div>`;
   }).join('');
 }
@@ -1417,14 +1419,14 @@ function openClient(id) {
   const tel = c.telefone ? `<a href="tel:${escA(digits(c.telefone))}">${esc(c.telefone)}</a> <a class="wa" href="${escA(waLink(c.telefone))}" target="_blank" rel="noopener">WhatsApp</a>` : '—';
   const st = staleInfo(c), du = dueInfo(c);
   openSheet(`
-    <div class="sheet-top"><div><h2 id="sheet-title">${esc(c.nome)}${evTag(c)}</h2>${stPill(c.etapa)}</div><button type="button" class="x" data-act="close" aria-label="Fechar">×</button></div>
+    <div class="sheet-top"><div><h2 id="sheet-title">${esc(c.nome)}</h2>${stPill(c.etapa)}</div><button type="button" class="x" data-act="close" aria-label="Fechar">×</button></div>
     ${st ? `<p class="alert-box">${esc(st.txt)}.</p>` : ''}
     <div class="next-box ${du && du.late ? 'late' : ''}">
       <div class="nb-head"><b>Próxima ação</b>${du ? `<span>${esc(du.txt)}</span>` : ''}</div>
       <div class="nb-form"><input id="nx-acao" placeholder="Ex.: ligar para combinar a demonstração" value="${escA(c.proxAcao)}"><input id="nx-data" type="date" value="${escA(c.proxData)}"><button type="button" class="btn small" data-act="save-next">Salvar</button>${c.proxAcao || c.proxData ? '<button type="button" class="btn ghost-sm" data-act="done-next">Concluída</button>' : ''}</div>
     </div>
     <dl class="dl">
-      <dt>Cidade</dt><dd>${esc(placeOf(c))}</dd>
+      <dt>Cidade</dt><dd>${esc(placeOf(c))}${evTag(c)}</dd>
       <dt>Responsável</dt><dd>${esc(c.responsavel || '—')}</dd>
       <dt>Telefone</dt><dd>${tel}</dd>
       <dt>Valor da proposta</dt><dd>${money(c.valor)}</dd>
@@ -1435,7 +1437,7 @@ function openClient(id) {
       ${c.etapa === 'desistencia' && c.motivoDesistencia ? `<dt>Motivo da desistência</dt><dd>${esc(c.motivoDesistencia)}</dd>` : ''}
       <dt>Cadastrado em</dt><dd>${br(c.criadoEm)}</dd>
     </dl>
-    <div class="visit-reg"><button type="button" class="mini-btn ${c.destaque ? 'on' : ''}" data-act="toggle-hot" aria-pressed="${!!c.destaque}">${c.destaque ? '★ Cliente com maior potencial' : '☆ Marcar como maior potencial'}</button><button type="button" class="mini-btn ev ${c.evento ? 'on' : ''}" data-act="toggle-ev" aria-pressed="${!!c.evento}">${c.evento ? '✓ Quer participar do evento' : '+ Marcar para o evento'}</button><button type="button" class="mini-btn" data-act="reg-visit">+ Registrar visita realizada</button><input id="rv-data" type="date" aria-label="Data da visita" value="${today()}"></div>
+    <div class="visit-reg"><button type="button" class="mini-btn ${c.destaque ? 'on' : ''}" data-act="toggle-hot" aria-pressed="${!!c.destaque}">${c.destaque ? '★ Cliente com maior potencial' : '☆ Marcar como maior potencial'}</button><button type="button" class="mini-btn ev ${c.evento ? 'on' : ''}" data-act="toggle-ev" aria-pressed="${!!c.evento}">${c.evento ? '✓ Quer participar do evento' : '+ Marcar para o evento'}</button><button type="button" class="mini-btn" data-act="reg-visit">+ Registrar contato / visita</button><input id="rv-data" type="date" aria-label="Data da visita" value="${today()}"></div>
     <div class="cp-sub">Mover para outra etapa</div>
     <div class="movers">${STAGES.filter(s => s.k !== c.etapa).map(s => `<button type="button" class="mover" style="--c:${s.c}" data-move="${s.k}">${s.n}</button>`).join('')}</div>
     <div class="desist" id="desist" hidden>
